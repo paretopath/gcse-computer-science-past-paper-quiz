@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCSE Computer Science Past Paper Quiz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff;--card:#fff;--text:#111;--muted:#666;--border:#e0e0e0;--accent:#2563eb;--accent-hover:#1d4ed8;--success:#16a34a;--error:#dc2626;--warning:#f59e0b;--radius:8px;--aqa:#5b2d8e;--aqa-light:#f3edf9;--edexcel:#00758f;--edexcel-light:#e6f4f7;--ocr:#1a3c6e;--ocr-light:#e8edf4}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+.container{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-0.02em}
+h2{font-size:1.2rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+button{cursor:pointer;border:none;border-radius:var(--radius);font-size:0.95rem;font-weight:500;padding:10px 20px;transition:all 0.15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-secondary{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn-secondary:hover{background:var(--accent);color:#fff}
+.btn-sm{padding:6px 14px;font-size:0.85rem}
+.btn-danger{background:var(--error);color:#fff}
+.btn-danger:hover{background:#b91c1c}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0;margin-bottom:8px}
+header .score-display{font-size:0.9rem;color:var(--muted)}
+header .score-display strong{color:var(--text)}
+.screen{display:none}
+.screen.active{display:block}
+#home .title-section{text-align:center;padding:40px 0 24px}
+#home .title-section h1{font-size:2rem;margin-bottom:4px}
+#home .title-section p{color:var(--muted);font-size:0.95rem}
+.board-grid{display:grid;gap:12px;margin:16px 0}
+.board-btn{text-align:left;padding:20px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);transition:all 0.15s;border-left:4px solid var(--border)}
+.board-btn:hover{box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.board-btn[data-board="AQA"]{border-left-color:var(--aqa)}
+.board-btn[data-board="AQA"]:hover{background:var(--aqa-light)}
+.board-btn[data-board="Edexcel"]{border-left-color:var(--edexcel)}
+.board-btn[data-board="Edexcel"]:hover{background:var(--edexcel-light)}
+.board-btn[data-board="OCR"]{border-left-color:var(--ocr)}
+.board-btn[data-board="OCR"]:hover{background:var(--ocr-light)}
+.board-btn[data-board="all"]{border-left-color:var(--accent)}
+.board-btn .board-title{font-weight:600;font-size:1rem}
+.board-btn .board-desc{color:var(--muted);font-size:0.85rem;margin-top:2px}
+.board-btn .board-count{font-size:0.75rem;color:var(--muted);margin-top:4px}
+.paper-grid{display:grid;gap:12px;margin:16px 0}
+.paper-btn{text-align:left;padding:20px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);transition:all 0.15s}
+.paper-btn:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(37,99,235,0.1)}
+.paper-btn .paper-title{font-weight:600;font-size:1rem}
+.paper-btn .paper-desc{color:var(--muted);font-size:0.85rem;margin-top:2px}
+.mode-grid{display:grid;gap:12px;margin:16px 0}
+.mode-btn{text-align:left;padding:20px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);transition:all 0.15s}
+.mode-btn:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(37,99,235,0.1)}
+.mode-btn .mode-title{font-weight:600;font-size:1rem}
+.mode-btn .mode-desc{color:var(--muted);font-size:0.85rem;margin-top:2px}
+.mode-btn .mode-badge{display:inline-block;font-size:0.75rem;font-weight:600;padding:2px 8px;border-radius:12px;margin-top:6px}
+.badge-quick{background:#dcfce7;color:#166534}
+.badge-standard{background:#fef3c7;color:#92400e}
+.badge-full{background:#fce7f3;color:#9d174d}
+.badge-year{background:#e0e7ff;color:#3730a3}
+.nav-links{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.topic-btn{text-align:left;padding:14px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius)}
+.topic-btn:hover{border-color:var(--accent)}
+.topic-btn.selected{border-color:var(--accent);background:#eff6ff}
+.topic-btn .topic-name{font-weight:600;font-size:0.9rem}
+.topic-btn .topic-count{color:var(--muted);font-size:0.8rem}
+.progress-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s;border-radius:2px}
+.question-meta{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.badge{font-size:0.75rem;font-weight:600;padding:2px 8px;border-radius:12px}
+.badge-topic{background:#f0f0f0;color:#333}
+.badge-marks{background:#eff6ff;color:var(--accent)}
+.badge-type{background:#f0fdf4;color:#166534}
+.badge-board{padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600}
+.badge-board-aqa{background:var(--aqa-light);color:var(--aqa)}
+.badge-board-edexcel{background:var(--edexcel-light);color:var(--edexcel)}
+.badge-board-ocr{background:var(--ocr-light);color:var(--ocr)}
+.question-text{font-size:1.05rem;font-weight:500;margin-bottom:16px;line-height:1.6}
+.question-context{font-size:0.9rem;color:var(--muted);margin-bottom:12px;padding:12px;background:#f8f8f8;border-radius:var(--radius);line-height:1.5;font-style:italic}
+.options-list{display:grid;gap:8px}
+.option-btn{text-align:left;padding:14px 16px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);font-size:0.95rem;line-height:1.4;transition:all 0.15s}
+.option-btn:hover:not(.locked){border-color:var(--accent);background:#f8faff}
+.option-btn.selected{border-color:var(--accent);background:#eff6ff}
+.option-btn.correct{border-color:var(--success);background:#f0fdf4}
+.option-btn.incorrect{border-color:var(--error);background:#fef2f2}
+.option-btn.locked{cursor:default}
+.option-letter{font-weight:700;color:var(--muted);margin-right:8px}
+.multi-hint{font-size:0.85rem;color:var(--muted);margin-bottom:8px}
+.keypoint-item{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:6px;cursor:pointer;font-size:0.95rem;line-height:1.4;transition:all 0.15s}
+.keypoint-item:hover:not(.locked){border-color:var(--accent);background:#f8faff}
+.keypoint-item.selected{border-color:var(--accent);background:#eff6ff}
+.keypoint-item.correct{border-color:var(--success);background:#f0fdf4}
+.keypoint-item.incorrect{border-color:var(--error);background:#fef2f2}
+.keypoint-item.missed{border-color:var(--warning);background:#fffbeb}
+.keypoint-item.locked{cursor:default}
+.keypoint-check{width:20px;height:20px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all 0.15s}
+.keypoint-item.selected .keypoint-check{background:var(--accent);border-color:var(--accent);color:#fff}
+.keypoint-item.correct .keypoint-check{background:var(--success);border-color:var(--success);color:#fff}
+.keypoint-item.incorrect .keypoint-check{background:var(--error);border-color:var(--error);color:#fff}
+.keypoint-item.missed .keypoint-check{background:var(--warning);border-color:var(--warning);color:#fff}
+.multi-submit-bar{margin-top:12px;display:flex;gap:8px;align-items:center}
+.multi-counter{font-size:0.85rem;color:var(--muted)}
+.numeric-input{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:1.1rem;font-family:monospace;outline:none;transition:border-color 0.15s}
+.numeric-input:focus{border-color:var(--accent)}
+.numeric-input:disabled{background:#f8f8f8;color:var(--muted)}
+.numeric-input.correct{border-color:var(--success);background:#f0fdf4}
+.numeric-input.incorrect{border-color:var(--error);background:#fef2f2}
+.numeric-submit-bar{margin-top:12px}
+.tf-row{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:8px;transition:all 0.15s}
+.tf-row.correct{border-color:var(--success);background:#f0fdf4}
+.tf-row.incorrect{border-color:var(--error);background:#fef2f2}
+.tf-text{flex:1;font-size:0.95rem}
+.tf-btns{display:flex;gap:4px}
+.tf-btn{padding:6px 14px;font-size:0.85rem;border:1.5px solid var(--border);background:var(--card);border-radius:var(--radius)}
+.tf-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tf-btn.correct-answer{background:var(--success);color:#fff;border-color:var(--success)}
+.tf-btn.wrong-answer{background:var(--error);color:#fff;border-color:var(--error)}
+.tf-btn.locked{cursor:default}
+.table-grid{width:100%;border-collapse:collapse;margin:12px 0}
+.table-grid th,.table-grid td{padding:8px 12px;border:1px solid var(--border);text-align:center;font-size:0.9rem}
+.table-grid th{background:#f8f8f8;font-weight:600;font-size:0.85rem}
+.table-grid input{width:100%;padding:6px;border:1px solid var(--border);border-radius:4px;text-align:center;font-family:monospace;font-size:0.9rem;outline:none}
+.table-grid input:focus{border-color:var(--accent)}
+.table-grid input.correct{border-color:var(--success);background:#f0fdf4}
+.table-grid input.incorrect{border-color:var(--error);background:#fef2f2}
+.code-block{font-family:'Courier New',monospace;background:#f4f4f5;padding:12px;border-radius:var(--radius);font-size:0.9rem;line-height:1.6;white-space:pre-wrap;margin-bottom:12px}
+.feedback{padding:14px;border-radius:var(--radius);margin-top:12px;font-size:0.9rem;line-height:1.5}
+.feedback.correct{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.incorrect{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback.partial{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.feedback-answer{margin-top:6px;font-weight:500}
+.action-bar{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.timer{font-size:0.85rem;color:var(--muted)}
+.streak{display:inline-flex;align-items:center;gap:4px;font-size:0.85rem;color:var(--warning);font-weight:600}
+.streak-fire{font-size:1rem}
+#results .results-header{text-align:center;padding:24px 0}
+.results-score{font-size:3rem;font-weight:700;color:var(--accent)}
+.results-label{color:var(--muted);font-size:0.9rem}
+.results-grade{font-size:1.2rem;font-weight:600;margin-top:4px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+.stat-card{text-align:center;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.stat-value{font-size:1.5rem;font-weight:700}
+.stat-label{font-size:0.8rem;color:var(--muted)}
+.results-actions{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.topic-breakdown{margin-top:16px}
+.topic-bar{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.topic-bar-name{font-size:0.85rem;font-weight:500;width:140px;flex-shrink:0}
+.topic-bar-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.topic-bar-fill{height:100%;border-radius:4px;transition:width 0.5s}
+.topic-bar-pct{font-size:0.8rem;color:var(--muted);width:40px;text-align:right}
+.mistakes-section{margin-top:20px}
+.mistake-card{padding:12px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;background:#fef2f2}
+.mistake-card .q-text{font-weight:500;font-size:0.9rem;margin-bottom:4px}
+.mistake-card .correct-ans{font-size:0.85rem;color:var(--success)}
+.mistake-card .your-ans{font-size:0.85rem;color:var(--error)}
+#leaderboard .lb-table{width:100%;border-collapse:collapse;margin-top:12px}
+.lb-table th,.lb-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:0.9rem}
+.lb-table th{font-weight:600;color:var(--muted);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em}
+.lb-table tr:hover td{background:#f8f8f8}
+.lb-rank{font-weight:700;color:var(--accent)}
+.lb-mode{font-size:0.75rem;padding:2px 6px;border-radius:8px}
+.lb-empty{text-align:center;padding:40px;color:var(--muted)}
+.lb-tabs{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+.lb-tab{padding:6px 14px;font-size:0.85rem;border-radius:20px;background:transparent;color:var(--muted);border:1px solid var(--border)}
+.lb-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:100;display:none}
+.modal-overlay.active{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:24px;width:90%;max-width:360px}
+.modal h2{margin-bottom:12px}
+.modal input{width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:1rem;margin-bottom:12px}
+.modal input:focus{outline:none;border-color:var(--accent)}
+.tutor-cta{margin-top:12px;padding:16px;background:linear-gradient(135deg,#1e3a5f,#2563eb);border-radius:var(--radius);color:#fff;text-align:center}
+.tutor-cta-text{font-size:0.9rem;line-height:1.5;margin-bottom:12px}
+.tutor-cta-text strong{color:#fbbf24}
+.tutor-cta-btn{display:inline-block;padding:10px 24px;background:#fbbf24;color:#1e3a5f;font-weight:700;font-size:0.95rem;border-radius:24px;text-decoration:none;transition:all 0.15s;border:none;cursor:pointer}
+.tutor-cta-btn:hover{background:#f59e0b;transform:scale(1.03)}
+.year-select{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.year-btn{padding:8px 16px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--card);font-weight:500}
+.year-btn:hover{border-color:var(--accent)}
+.year-btn.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media(max-width:600px){
+  .container{padding:12px}
+  .topic-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .topic-bar-name{width:100px;font-size:0.8rem}
+  .board-grid{grid-template-columns:1fr}
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.2s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake 0.3s ease}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HOME SCREEN -->
+<div id="home" class="screen active">
+  <div class="title-section">
+    <h1>GCSE Computer Science</h1>
+    <p>Past Paper Quiz</p>
+  </div>
+  <div style="text-align:center;margin-bottom:16px">
+    <button class="btn-primary" style="padding:14px 40px;font-size:1.05rem" onclick="showScreen('board-select')">Start Quiz</button>
+  </div>
+  <div class="nav-links">
+    <button class="btn-secondary btn-sm" onclick="showScreen('leaderboard')">Leaderboard</button>
+  </div>
+</div>
+
+<!-- BOARD SELECT -->
+<div id="board-select" class="screen">
+  <h2>Select Exam Board</h2>
+  <p style="color:var(--muted);font-size:0.9rem;margin-top:4px">Choose your exam board or mix them all.</p>
+  <div class="board-grid" id="boardGrid"></div>
+  <div style="margin-top:16px">
+    <button class="btn-secondary" onclick="showScreen('home')">Back</button>
+  </div>
+</div>
+
+<!-- PAPER SELECT -->
+<div id="paper-select" class="screen">
+  <h2>Select Paper</h2>
+  <p style="color:var(--muted);font-size:0.9rem;margin-top:4px" id="paperSubtitle"></p>
+  <div class="paper-grid" id="paperGrid"></div>
+  <div style="margin-top:16px">
+    <button class="btn-secondary" onclick="showScreen('board-select')">Back</button>
+  </div>
+</div>
+
+<!-- TOPIC SELECT -->
+<div id="topic-select" class="screen">
+  <h2>Select Topics</h2>
+  <p style="color:var(--muted);font-size:0.9rem;margin-top:4px">Choose topics or leave all selected for a full mix.</p>
+  <div class="topic-grid" id="topicGrid"></div>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="btn-secondary btn-sm" onclick="toggleAllTopics()">Toggle All</button>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:8px">
+    <button class="btn-primary" onclick="showScreen('mode-select')">Choose Mode</button>
+    <button class="btn-secondary" onclick="showScreen('paper-select')">Back</button>
+  </div>
+</div>
+
+<!-- MODE SELECT -->
+<div id="mode-select" class="screen">
+  <h2>Select Game Mode</h2>
+  <p style="color:var(--muted);font-size:0.9rem;margin-top:4px" id="modePoolInfo"></p>
+  <div class="mode-grid" id="modeGrid"></div>
+  <div style="margin-top:16px">
+    <button class="btn-secondary" onclick="showScreen('topic-select')">Back</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz" class="screen">
+  <header>
+    <div>
+      <span id="qNumber" style="font-weight:600"></span>
+      <span id="streakDisplay" class="streak" style="margin-left:8px"></span>
+    </div>
+    <div class="score-display">Score: <strong id="scoreDisplay">0</strong></div>
+  </header>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="questionCard" class="card fade-in"></div>
+  <div id="feedbackBox"></div>
+  <div class="action-bar">
+    <div class="timer" id="timerDisplay"></div>
+    <div id="actionButtons"></div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="results" class="screen">
+  <div class="results-header">
+    <div class="results-score" id="finalScore"></div>
+    <div class="results-label" id="finalLabel"></div>
+    <div class="results-grade" id="finalGrade"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value" id="statCorrect">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-card"><div class="stat-value" id="statStreak">0</div><div class="stat-label">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-value" id="statTime">0:00</div><div class="stat-label">Time</div></div>
+  </div>
+  <div class="topic-breakdown" id="topicBreakdown"></div>
+  <div class="mistakes-section" id="mistakesSection"></div>
+  <div class="results-actions">
+    <button class="btn-primary" onclick="showScreen('home')">Play Again</button>
+    <button class="btn-secondary" onclick="showScreen('leaderboard')">Leaderboard</button>
+  </div>
+</div>
+
+<!-- LEADERBOARD SCREEN -->
+<div id="leaderboard" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2>Leaderboard</h2>
+    <button class="btn-secondary btn-sm" onclick="showScreen('home')">Back</button>
+  </div>
+  <div class="lb-tabs" id="lbBoardTabs">
+    <button class="lb-tab active" onclick="filterLB('board','all',this)">All</button>
+    <button class="lb-tab" onclick="filterLB('board','AQA',this)">AQA</button>
+    <button class="lb-tab" onclick="filterLB('board','Edexcel',this)">Edexcel</button>
+    <button class="lb-tab" onclick="filterLB('board','OCR',this)">OCR</button>
+  </div>
+  <div class="lb-tabs" id="lbModeTabs" style="margin-top:4px">
+    <button class="lb-tab active" onclick="filterLB('mode','all',this)">All</button>
+    <button class="lb-tab" onclick="filterLB('mode','quick',this)">Quick</button>
+    <button class="lb-tab" onclick="filterLB('mode','standard',this)">Standard</button>
+    <button class="lb-tab" onclick="filterLB('mode','full',this)">Full</button>
+  </div>
+  <div id="leaderboardContent"></div>
+  <div style="margin-top:12px;text-align:center">
+    <button class="btn-danger btn-sm" onclick="clearLeaderboard()">Clear Leaderboard</button>
+  </div>
+</div>
+
+<!-- NAME MODAL -->
+<div class="modal-overlay" id="nameModal">
+  <div class="modal">
+    <h2>Enter Your Name</h2>
+    <input type="text" id="playerNameInput" placeholder="Your name" maxlength="20">
+    <button class="btn-primary" onclick="submitName()" style="width:100%">Save Score</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ============================================
+// QUESTION BANK
+// ============================================
+const QUESTIONS = [
+// ========== AQA Paper 2 2024 ==========
+{id:"aqa_p2_2024_q01",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which statement best describes what computers represent using binary?",
+  options:["All data are represented using binary","All data and instructions are represented using binary","Some data and instructions are represented using binary","Some instructions are represented using binary"],
+  correct:1,explanation:"All data AND instructions are represented using binary in a computer system."},
+
+{id:"aqa_p2_2024_q02_1",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 10110111 into decimal.",
+  correct:"183",accept:["183"],explanation:"128+32+16+4+2+1 = 183"},
+
+{id:"aqa_p2_2024_q02_2",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the decimal number 112 into hexadecimal.",
+  correct:"70",accept:["70","0x70"],explanation:"112 \u00f7 16 = 7 remainder 0, so the answer is 70 in hexadecimal."},
+
+{id:"aqa_p2_2024_q04_1",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"The bit pattern 00110011 is shown. State the result of applying a left binary shift of two to this bit pattern.",
+  correct:"11001100",accept:["11001100"],explanation:"Shifting 00110011 left by 2 positions gives 11001100 (each bit moves 2 places left, zeros fill from the right)."},
+
+{id:"aqa_p2_2024_q04_2",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"The decimal equivalent of the bit pattern 00110011 is 51. State the result of applying a left binary shift of one to this bit pattern. Give your answer in decimal.",
+  correct:"102",accept:["102"],explanation:"A left shift of 1 doubles the value: 51 \u00d7 2 = 102."},
+
+{id:"aqa_p2_2024_q04_3",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which statement best describes where a single binary shift can be used?",
+  options:["Multiply or divide numbers by any even number","Multiply or divide numbers by any number","Multiply or divide numbers by any odd number","Multiply or divide numbers by powers of two"],
+  correct:3,explanation:"A binary shift can only multiply or divide by powers of two (2, 4, 8, 16, etc.)."},
+
+{id:"aqa_p2_2024_q05_1",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"A bitmap image (Image A) has dimensions of 8 pixels wide and 5 pixels tall. State the number of pixels in Image A.",
+  correct:"40",accept:["40"],explanation:"8 \u00d7 5 = 40 pixels."},
+
+{id:"aqa_p2_2024_q05_2",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Image B uses only two colours (black and white). State the minimum colour depth required to represent Image B.",
+  correct:"1",accept:["1","1 bit","one"],explanation:"Two colours require 1 bit of colour depth (2\u00b9 = 2 colours)."},
+
+{id:"aqa_p2_2024_q05_3",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Image D has 40 pixels and uses 3 colours (requiring 2-bit colour depth). Calculate the minimum amount of storage required to store Image D. Give your answer in bytes.",
+  correct:"10",accept:["10"],explanation:"40 pixels \u00d7 2 bits = 80 bits. 80 \u00f7 8 = 10 bytes."},
+
+{id:"aqa_p2_2024_q06",board:"AQA",paper:2,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Calculate the number of bits in 7 MB. Give your answer as a number.",
+  correct:"56000000",accept:["56000000","58720256"],explanation:"7 MB = 7 \u00d7 1,000,000 \u00d7 8 = 56,000,000 bits (or 7 \u00d7 1,048,576 \u00d7 8 = 58,720,256 using binary units)."},
+
+{id:"aqa_p2_2024_q07_1",board:"AQA",paper:2,year:2024,topic:"Boolean Logic",type:"mcq",marks:1,
+  text:"A logic gate has two inputs A and B and one output Q. The truth table shows: when both inputs are 0, output is 0; when A=0 B=1, output is 1; when A=1 B=0, output is 1; when both are 1, output is 1. Which logic gate does this truth table represent?",
+  options:["NOT","AND","OR","XOR"],
+  correct:2,explanation:"This is the OR gate truth table. OR outputs 1 when at least one input is 1."},
+
+{id:"aqa_p2_2024_q08_2",board:"AQA",paper:2,year:2024,topic:"Computer Systems",type:"multiselect",marks:3,
+  text:"Select THREE ways to improve the performance of a CPU.",
+  options:["Increase the clock speed","Increase the number of processor cores","Increase the cache size","Increase the screen resolution","Increase the amount of RAM"],
+  correctIndices:[0,1,2],explanation:"CPU performance can be improved by: increasing clock speed (more instructions per second), increasing cores (more parallel processing), and increasing cache size (faster data access)."},
+
+{id:"aqa_p2_2024_q10",board:"AQA",paper:2,year:2024,topic:"Programming Fundamentals",type:"multiselect",marks:2,
+  text:"Which TWO of the following statements about machine code are correct?",
+  options:["Machine code is directly executed by the processor","Machine code uses English-like keywords","Machine code is easy for humans to read","Machine code requires a compiler to run","Machine code is specific to a family of processors"],
+  correctIndices:[0,4],explanation:"Machine code is directly executed by the processor and is specific to a family of processors. It does not use keywords and does not need a compiler (it IS the lowest level)."},
+
+// ========== AQA Paper 2 2023 ==========
+{id:"aqa_p2_2023_q01",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"How many different values can be represented using 4 bits?",
+  options:["4","8","16","32"],
+  correct:2,explanation:"4 bits can represent 2\u2074 = 16 different values (0 to 15)."},
+
+{id:"aqa_p2_2023_q02",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 11010110 into decimal.",
+  correct:"214",accept:["214"],explanation:"128+64+16+4+2 = 214."},
+
+{id:"aqa_p2_2023_q03",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the decimal number 75 to an 8-bit binary number.",
+  correct:"01001011",accept:["01001011","1001011"],explanation:"75 = 64+8+2+1 = 01001011."},
+
+{id:"aqa_p2_2023_q04",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the hexadecimal number 3F to decimal.",
+  correct:"63",accept:["63"],explanation:"3F hex = 3\u00d716 + 15 = 48 + 15 = 63."},
+
+// ========== Edexcel Paper 1 2024 ==========
+{id:"edx_p1_2024_q1a",board:"Edexcel",paper:1,year:2024,topic:"Programming Concepts",type:"mcq",marks:1,
+  text:"Which term is defined as 'hiding or removing detail' in programming?",
+  options:["Abstraction","Computation","Decomposition","Evaluation"],
+  correct:0,explanation:"Abstraction is the process of hiding or removing unnecessary detail to focus on the important aspects."},
+
+{id:"edx_p1_2024_q1ci",board:"Edexcel",paper:1,year:2024,topic:"Algorithms",type:"numeric",marks:1,
+  text:"In a program that processes a list of numbers, the variable total starts at 0 and accumulates values. After processing the values 3, 5, and 7, what is the value of total?",
+  correct:"15",accept:["15"],explanation:"total = 0 + 3 + 5 + 7 = 15."},
+
+{id:"edx_p1_2024_q1di",board:"Edexcel",paper:1,year:2024,topic:"Programming Concepts",type:"mcq",marks:1,
+  text:"What is a syntax error?",
+  options:["An error that produces the wrong output","Code that breaks the rules/grammar of the programming language","An error that occurs when dividing by zero","A program that runs forever"],
+  correct:1,explanation:"A syntax error is code that breaks or violates the rules/grammar of the programming language."},
+
+{id:"edx_p1_2024_q1ei",board:"Edexcel",paper:1,year:2024,topic:"Programming Concepts",type:"truefalse",marks:2,
+  text:"For each statement about program loops, indicate True or False:",
+  statements:[
+    {text:"A while loop is an example of a condition-controlled loop",correct:true},
+    {text:"A for loop is an example of a condition-controlled loop",correct:false}
+  ],explanation:"A while loop is condition-controlled (continues while a condition is true). A for loop is count-controlled (runs a set number of times)."},
+
+{id:"edx_p1_2024_q1eii",board:"Edexcel",paper:1,year:2024,topic:"Programming Concepts",type:"mcq",marks:1,
+  text:"What does the DIV operator return?",
+  options:["The fractional part of division","The remainder after integer division","The whole number part of integer division","The result of division"],
+  correct:2,explanation:"DIV returns the whole number (quotient) part of integer division. For example, 5 DIV 2 = 2."},
+
+{id:"edx_p1_2024_q1fi",board:"Edexcel",paper:1,year:2024,topic:"Algorithms",type:"mcq",marks:1,
+  text:"Which search algorithm uses a divide and conquer approach?",
+  options:["Linear search","Binary search","Bubble sort","Merge sort"],
+  correct:1,explanation:"Binary search is a divide and conquer algorithm that repeatedly halves the search space."},
+
+{id:"edx_p1_2024_q2ai",board:"Edexcel",paper:1,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Standard ASCII uses how many bits to represent each character?",
+  correct:"7",accept:["7"],explanation:"Standard ASCII uses 7 bits, allowing 128 different characters. Extended ASCII uses 8 bits."},
+
+{id:"edx_p1_2024_q2b",board:"Edexcel",paper:1,year:2024,topic:"Data Representation",type:"mcq",marks:1,
+  text:"What is the sample rate in sound recording?",
+  options:["The number of bits per sample","The time/number of seconds between samples","The total file size of the recording","The frequency of the sound wave"],
+  correct:1,explanation:"The sample rate is the number of samples taken per second (or the time gap between samples)."},
+
+// ========== OCR Paper 1 2024 ==========
+{id:"ocr_p1_2024_q1c",board:"OCR",paper:1,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Perform a left binary shift of 4 places on the binary number 00001111. Give your answer as an 8-bit binary number.",
+  correct:"11110000",accept:["11110000"],explanation:"Shifting 00001111 left by 4: the 1111 moves to the top 4 positions, giving 11110000."},
+
+{id:"ocr_p1_2024_q1b1",board:"OCR",paper:1,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"What is the smallest denary number that can be represented by a 4-bit binary number?",
+  correct:"0",accept:["0"],explanation:"The smallest 4-bit binary is 0000, which equals 0 in denary."},
+
+{id:"ocr_p1_2024_q1b2",board:"OCR",paper:1,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"What is the largest denary number that can be represented by a 6-bit binary number?",
+  correct:"63",accept:["63"],explanation:"The largest 6-bit binary is 111111 = 32+16+8+4+2+1 = 63."},
+
+{id:"ocr_p1_2024_q1b3",board:"OCR",paper:1,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"What is the maximum number of different colours that can be represented with a colour depth of 7 bits?",
+  correct:"128",accept:["128"],explanation:"2\u2077 = 128 different colours."},
+
+{id:"ocr_p1_2024_q1b4",board:"OCR",paper:1,year:2024,topic:"Data Representation",type:"numeric",marks:1,
+  text:"What is the minimum number of bits needed to represent 150 different characters in a character set?",
+  correct:"8",accept:["8"],explanation:"2\u2077 = 128 (not enough), 2\u2078 = 256 (enough). So 8 bits are needed."},
+
+// ========== General CS Questions (AQA-style) ==========
+{id:"gen_dr_01",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which unit of data is the smallest?",
+  options:["Byte","Kilobyte","Bit","Nibble"],
+  correct:2,explanation:"A bit is the smallest unit of data (0 or 1). A nibble is 4 bits, a byte is 8 bits."},
+
+{id:"gen_dr_02",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"How many bytes are in 1 kilobyte (using powers of 10)?",
+  correct:"1000",accept:["1000","1024"],explanation:"1 kilobyte = 1,000 bytes (decimal) or 1,024 bytes (binary)."},
+
+{id:"gen_cs_01",board:"AQA",paper:2,year:2022,topic:"Computer Systems",type:"mcq",marks:1,
+  text:"Which component of the CPU carries out arithmetic and logical operations?",
+  options:["Control Unit","ALU","Cache","Register"],
+  correct:1,explanation:"The Arithmetic Logic Unit (ALU) performs arithmetic calculations and logical comparisons."},
+
+{id:"gen_cs_02",board:"AQA",paper:2,year:2023,topic:"Computer Systems",type:"mcq",marks:1,
+  text:"What is the purpose of the fetch-decode-execute cycle?",
+  options:["To connect to the internet","To process instructions from memory","To save files to disk","To display graphics on screen"],
+  correct:1,explanation:"The fetch-decode-execute cycle is the process by which the CPU fetches instructions from memory, decodes them, and then executes them."},
+
+{id:"gen_cs_03",board:"Edexcel",paper:1,year:2023,topic:"Computer Systems",type:"mcq",marks:1,
+  text:"Which type of memory loses its data when the power is turned off?",
+  options:["ROM","Hard drive","RAM","SSD"],
+  correct:2,explanation:"RAM (Random Access Memory) is volatile \u2013 it loses all data when the power is switched off."},
+
+{id:"gen_net_01",board:"AQA",paper:2,year:2022,topic:"Networks",type:"mcq",marks:1,
+  text:"In a star network topology, all devices connect to:",
+  options:["Each other directly","A central switch or hub","A single cable","The internet directly"],
+  correct:1,explanation:"In a star topology, every device connects to a central switch or hub."},
+
+{id:"gen_net_02",board:"OCR",paper:1,year:2023,topic:"Networks",type:"mcq",marks:1,
+  text:"What does LAN stand for?",
+  options:["Large Area Network","Local Access Node","Local Area Network","Linked Area Network"],
+  correct:2,explanation:"LAN stands for Local Area Network \u2013 a network covering a small geographical area."},
+
+{id:"gen_sec_01",board:"AQA",paper:2,year:2023,topic:"Cyber Security",type:"mcq",marks:1,
+  text:"Which of the following is a form of social engineering?",
+  options:["SQL injection","Phishing","Brute force attack","DDoS attack"],
+  correct:1,explanation:"Phishing is a social engineering technique where attackers trick people into revealing sensitive information."},
+
+{id:"gen_sec_02",board:"Edexcel",paper:1,year:2023,topic:"Cyber Security",type:"mcq",marks:1,
+  text:"What is the main purpose of a firewall?",
+  options:["To speed up internet connection","To monitor and filter network traffic","To encrypt files on the hard drive","To defragment the hard drive"],
+  correct:1,explanation:"A firewall monitors and controls incoming and outgoing network traffic based on security rules."},
+
+{id:"gen_sw_01",board:"OCR",paper:1,year:2022,topic:"Systems Software",type:"mcq",marks:1,
+  text:"Which of the following is NOT a function of an operating system?",
+  options:["Memory management","User interface","File management","Web browsing"],
+  correct:3,explanation:"Web browsing is done by application software (a browser), not the operating system. The OS handles memory, UI, and file management."},
+
+{id:"gen_sw_02",board:"AQA",paper:2,year:2022,topic:"Systems Software",type:"mcq",marks:1,
+  text:"What type of software translates high-level language code into machine code all at once before execution?",
+  options:["Interpreter","Compiler","Assembler","Debugger"],
+  correct:1,explanation:"A compiler translates the entire source code into machine code before execution. An interpreter translates line by line."},
+
+{id:"gen_bl_01",board:"AQA",paper:2,year:2022,topic:"Boolean Logic",type:"mcq",marks:1,
+  text:"What is the output of a NOT gate when the input is 1?",
+  options:["0","1","True","NULL"],
+  correct:0,explanation:"A NOT gate inverts the input. If input is 1, output is 0."},
+
+{id:"gen_bl_02",board:"AQA",paper:2,year:2023,topic:"Boolean Logic",type:"mcq",marks:1,
+  text:"An AND gate has inputs A=1 and B=0. What is the output?",
+  options:["0","1","Depends on C","Error"],
+  correct:0,explanation:"AND gate outputs 1 only when ALL inputs are 1. Since B=0, the output is 0."},
+
+{id:"gen_eth_01",board:"Edexcel",paper:1,year:2022,topic:"Ethical Issues",type:"mcq",marks:1,
+  text:"The Data Protection Act primarily aims to:",
+  options:["Prevent computer hacking","Regulate how personal data is collected, stored, and used","Speed up internet connections","Prevent software piracy"],
+  correct:1,explanation:"The Data Protection Act regulates how personal data is collected, stored, processed, and used by organisations."},
+
+{id:"gen_alg_01",board:"Edexcel",paper:1,year:2023,topic:"Algorithms",type:"mcq",marks:1,
+  text:"In a bubble sort, after the first pass through a list, which element is guaranteed to be in its correct position?",
+  options:["The smallest","The largest","The middle","None of them"],
+  correct:1,explanation:"After the first pass of bubble sort, the largest element has 'bubbled' to the end of the list."},
+
+{id:"gen_alg_02",board:"OCR",paper:1,year:2023,topic:"Algorithms",type:"mcq",marks:1,
+  text:"What must be true about a list before binary search can be used?",
+  options:["It must be less than 100 items","It must be sorted","It must contain only numbers","It must be stored in an array"],
+  correct:1,explanation:"Binary search requires the data to be sorted. It works by repeatedly dividing the sorted list in half."},
+
+{id:"gen_prog_01",board:"Edexcel",paper:1,year:2024,topic:"Programming Concepts",type:"multiselect",marks:2,
+  text:"Select TWO benefits of using subprograms (functions/procedures) in a program.",
+  options:["The subprogram can be reused multiple times","The program runs faster on all hardware","The subprogram only needs to be debugged once","The program uses less electricity"],
+  correctIndices:[0,2],explanation:"Subprograms can be called many times (reusability) and only need to be tested/debugged once, saving development time."},
+
+{id:"gen_dr_03",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the denary number 200 to an 8-bit binary number.",
+  correct:"11001000",accept:["11001000"],explanation:"200 = 128+64+8 = 11001000."},
+
+{id:"gen_dr_04",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the hexadecimal number A3 into decimal.",
+  correct:"163",accept:["163"],explanation:"A3 hex = 10\u00d716 + 3 = 160 + 3 = 163."},
+
+{id:"gen_dr_05",board:"Edexcel",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"How many characters can be represented using 8 bits?",
+  correct:"256",accept:["256"],explanation:"2\u2078 = 256 different characters."},
+
+{id:"gen_cs_04",board:"OCR",paper:1,year:2022,topic:"Computer Systems",type:"mcq",marks:1,
+  text:"Which of the following is an example of secondary storage?",
+  options:["RAM","Cache","SSD","Register"],
+  correct:2,explanation:"An SSD (Solid State Drive) is secondary storage. RAM, cache, and registers are primary storage."},
+
+{id:"gen_net_03",board:"AQA",paper:2,year:2023,topic:"Networks",type:"multiselect",marks:2,
+  text:"Select TWO protocols used in sending emails.",
+  options:["HTTP","SMTP","FTP","IMAP"],
+  correctIndices:[1,3],explanation:"SMTP (Simple Mail Transfer Protocol) is used to send emails. IMAP (Internet Message Access Protocol) is used to receive/access emails."},
+
+{id:"gen_cs_05",board:"AQA",paper:2,year:2024,topic:"Computer Systems",type:"mcq",marks:1,
+  text:"What does the control unit in a CPU do?",
+  options:["Performs arithmetic calculations","Stores frequently used data","Decodes instructions and coordinates execution","Provides the user interface"],
+  correct:2,explanation:"The control unit decodes instructions and coordinates/directs the execution of operations within the CPU."},
+
+{id:"gen_dr_06",board:"Edexcel",paper:1,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Increasing the sample rate of a sound recording will:",
+  options:["Decrease the file size","Increase the quality and file size","Have no effect on quality","Only affect the pitch"],
+  correct:1,explanation:"A higher sample rate means more samples per second, giving better quality but a larger file size."},
+
+{id:"gen_dr_07",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"What type of compression removes some data permanently to reduce file size?",
+  options:["Lossless compression","Lossy compression","Run-length encoding","Huffman coding"],
+  correct:1,explanation:"Lossy compression permanently removes some data to achieve smaller file sizes. Lossless compression preserves all original data."},
+
+// ========== AQA Paper 2 2023 (extracted) ==========
+{id:"aqa_p2_2023_q01_1",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"The number base 2 is called binary. Which number base is called hexadecimal?",
+  options:["6","8","10","16"],
+  correct:3,explanation:"Hexadecimal is base 16, using digits 0-9 and letters A-F."},
+
+{id:"aqa_p2_2023_q01_2",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"multiselect",marks:2,
+  text:"Which TWO of the following statements are true about hexadecimal?",
+  options:["Hexadecimal can represent a greater range of numbers than binary","Hexadecimal is easier for people to read than binary","Hexadecimal is faster for a computer to process than binary","Hexadecimal is more accurate than binary","Hexadecimal takes less space in RAM than binary","Hexadecimal takes less time to type than binary"],
+  correctIndices:[1,5],explanation:"Hexadecimal is easier for people to read than binary, and it takes less time to type. Both represent the same data."},
+
+{id:"aqa_p2_2023_q02_1x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the decimal number 171 into binary.",
+  correct:"10101011",accept:["10101011"],explanation:"171 = 128+32+8+2+1 = 10101011 in binary."},
+
+{id:"aqa_p2_2023_q02_2x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the hexadecimal number 2D into binary.",
+  correct:"00101101",accept:["00101101","101101"],explanation:"2 in hex = 0010, D (13) = 1101. So 2D = 00101101."},
+
+{id:"aqa_p2_2023_q04x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert 16,000,000 bits to megabytes (MB).",
+  correct:"2",accept:["2","2 MB"],explanation:"16,000,000 bits \u00f7 8 = 2,000,000 bytes \u00f7 1,000,000 = 2 MB."},
+
+{id:"aqa_p2_2023_q05x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which binary shift would be used to divide a binary number by four?",
+  options:["Left shift of 2 places","Right shift of 2 places","Left shift of 4 places","Right shift of 4 places"],
+  correct:1,explanation:"A right shift of 2 divides by 4 (each right shift divides by 2, so two shifts = \u00f72\u00d72 = \u00f74)."},
+
+{id:"aqa_p2_2023_q06_1x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"When a sound wave is converted to digital form it is sampled. The sampling rate is measured in hertz (Hz). What does one hertz represent?",
+  options:["One bit per second","One sound sample per second","One byte per second","One wave per minute"],
+  correct:1,explanation:"One hertz means one sample per second."},
+
+{id:"aqa_p2_2023_q06_2x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"A sampling rate of 20,000 Hz and a sample resolution of 4 bits is used to record a 50-second sound. What is the minimum file size in megabytes (MB)?",
+  correct:"0.5",accept:["0.5","0.5 MB"],explanation:"20,000 \u00d7 4 \u00d7 50 = 4,000,000 bits. \u00f78 = 500,000 bytes. \u00f71,000,000 = 0.5 MB."},
+
+{id:"aqa_p2_2023_q07_3x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"A 10 pixel \u00d7 10 pixel image contains five different colours. Calculate the minimum file size, in bits, of this bitmap image.",
+  correct:"300",accept:["300","300 bits"],explanation:"5 colours needs 3-bit colour depth (2\u00b3=8\u22655). File size = 10\u00d710\u00d73 = 300 bits."},
+
+{id:"aqa_p2_2023_q12_3x",board:"AQA",paper:2,year:2023,topic:"Systems Software",type:"mcq",marks:1,
+  text:"Which statement is true about program translators?",
+  options:["A compiler translates all the original program code before execution","Compiled code still needs the original source code to execute","Compiled code executes more slowly than interpreted code","Interpreters generate machine code directly"],
+  correct:0,explanation:"A compiler translates all source code into machine code before execution begins."},
+
+{id:"aqa_p2_2023_q13_2x",board:"AQA",paper:2,year:2023,topic:"Networks",type:"multiselect",marks:2,
+  text:"Which TWO of the following statements are true about LANs?",
+  options:["LANs always use the Ethernet protocol","LANs always use wireless technology","LANs are usually controlled by a single organisation","LANs connect a maximum of 150 devices","LANs cover one room, building or site"],
+  correctIndices:[2,4],explanation:"LANs are usually controlled by a single organisation and cover a small area like one building or site."},
+
+{id:"aqa_p2_2023_q14_1x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"multiselect",marks:2,
+  text:"Which TWO are benefits of relational databases?",
+  options:["All information can be stored in one table","Redundant data is less likely to be stored","Tables don\u2019t need primary keys","There are fewer data inconsistencies"],
+  correctIndices:[1,3],explanation:"Relational databases reduce redundant data and data inconsistencies by splitting data across linked tables."},
+
+{id:"aqa_p2_2023_q14_3x",board:"AQA",paper:2,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"What is the most suitable data type for a DepositPaid field that stores values like 0.50, 2.00, 0.75?",
+  options:["Integer","String","Real / Float","Boolean"],
+  correct:2,explanation:"Decimal values require a real/float data type."},
+
+// ========== AQA Paper 2 2022 (extracted) ==========
+{id:"aqa_p2_2022_q01_1x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 11010100 into decimal.",
+  correct:"212",accept:["212"],explanation:"11010100 = 128+64+16+4 = 212."},
+
+{id:"aqa_p2_2022_q01_2x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 10111001 into hexadecimal.",
+  correct:"B9",accept:["B9","b9"],explanation:"1011 = B, 1001 = 9. So 10111001 = B9."},
+
+{id:"aqa_p2_2022_q01_3x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"State the largest decimal number that can be represented using 6 bits.",
+  correct:"63",accept:["63"],explanation:"111111 = 32+16+8+4+2+1 = 63."},
+
+{id:"aqa_p2_2022_q02_2x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Apply a binary shift three places to the right on the bit pattern 10101000. Give the 8-bit result.",
+  correct:"00010101",accept:["00010101"],explanation:"10101000 shifted right 3 places gives 00010101."},
+
+{id:"aqa_p2_2022_q02_3x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"A left binary shift of two multiplies by four. What is the effect of a left binary shift of four?",
+  options:["Multiply by 4","Multiply by 8","Multiply by 16","Multiply by 32"],
+  correct:2,explanation:"Each left shift multiplies by 2. A left shift of 4 = 2\u2074 = multiply by 16."},
+
+{id:"aqa_p2_2022_q02_4x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"What is the arithmetic effect of applying a left binary shift of three followed by a right binary shift of five?",
+  options:["Multiply by 4","Divide by 4","Multiply by 8","Divide by 8"],
+  correct:1,explanation:"Left shift 3 = \u00d78. Right shift 5 = \u00f732. Net: \u00d78 then \u00f732 = \u00f74."},
+
+{id:"aqa_p2_2022_q06x",board:"AQA",paper:2,year:2022,topic:"Systems Software",type:"multiselect",marks:2,
+  text:"Which TWO statements are true about low-level language compared to high-level language?",
+  options:["The code more closely resembles English","The code is easier to write","The code is not translated using a compiler","The code is quicker to write","The code can directly manipulate computer registers","The code never needs translating"],
+  correctIndices:[2,4],explanation:"Low-level code is not compiled (it uses an assembler) and can directly manipulate registers."},
+
+{id:"aqa_p2_2022_q10x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"How many bits are there in two kilobytes?",
+  correct:"16000",accept:["16000","16,000","16384"],explanation:"2 KB = 2\u00d71000 = 2000 bytes. 2000\u00d78 = 16,000 bits."},
+
+{id:"aqa_p2_2022_q12x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"A 10\u00d78 bitmap image uses three colours. Calculate the minimum file size in bytes.",
+  correct:"20",accept:["20"],explanation:"3 colours = 2-bit depth. 10\u00d78 = 80 pixels. 80\u00d72 = 160 bits. 160\u00f78 = 20 bytes."},
+
+{id:"aqa_p2_2022_q13_3x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"A 50-second sound recorded at 40,000 Hz with 2 bytes per sample. Calculate the file size in MB.",
+  correct:"4",accept:["4","4 MB"],explanation:"50\u00d740,000\u00d72 = 4,000,000 bytes = 4 MB."},
+
+{id:"aqa_p2_2022_q14_4x",board:"AQA",paper:2,year:2022,topic:"Networks",type:"mcq",marks:1,
+  text:"Which protocol is used for sending emails from a client to a mail server?",
+  options:["FTP","HTTP","SMTP","UDP"],
+  correct:2,explanation:"SMTP (Simple Mail Transfer Protocol) sends emails from client to mail server."},
+
+{id:"aqa_p2_2022_q18_3x",board:"AQA",paper:2,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"A database has Member and Award tables. The Award table has: AwardID, MemberID, DatePresented, AwardName. Which is the foreign key?",
+  options:["AwardID","MemberID","DatePresented","AwardName"],
+  correct:1,explanation:"MemberID is the foreign key \u2013 it references the primary key in the Member table."},
+
+// ========== Edexcel Paper 1 2023 (extracted) ==========
+{id:"edx_p1_2023_q1aii",board:"Edexcel",paper:1,year:2023,topic:"Computer Systems",type:"mcq",marks:1,
+  text:"Identify the component inside the CPU that stores data.",
+  options:["Cache","Clock","Core","Register"],
+  correct:3,explanation:"A register is a small, fast storage location inside the CPU for temporarily holding data."},
+
+{id:"edx_p1_2023_q1c",board:"Edexcel",paper:1,year:2023,topic:"Computer Systems",type:"mcq",marks:1,
+  text:"Identify the feature of an optical disc that allows data to be read from the disc.",
+  options:["It contains magnetic particles","It has a spinning platter","It is reflective","It uses flash memory"],
+  correct:2,explanation:"Optical discs use a reflective surface. A laser reads data by detecting variations in reflected light."},
+
+{id:"edx_p1_2023_q1f",board:"Edexcel",paper:1,year:2023,topic:"Systems Software",type:"mcq",marks:1,
+  text:"Which best describes the purpose of defragmentation software?",
+  options:["Deleting data","Encrypting data","Organising data","Validating data"],
+  correct:2,explanation:"Defragmentation reorganises data on a hard drive so file fragments are stored contiguously."},
+
+{id:"edx_p1_2023_q2c",board:"Edexcel",paper:1,year:2023,topic:"Networks",type:"mcq",marks:1,
+  text:"Which is a reason why computers are connected in a network?",
+  options:["To defragment files","To increase processing power","To run antivirus software","To share peripherals"],
+  correct:3,explanation:"Networks allow computers to share peripherals such as printers and scanners."},
+
+{id:"edx_p1_2023_q5di",board:"Edexcel",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 01000010 to denary.",
+  correct:"66",accept:["66"],explanation:"01000010 = 64 + 2 = 66."},
+
+{id:"edx_p1_2023_q5dii",board:"Edexcel",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 01011011 to hexadecimal.",
+  correct:"5B",accept:["5B","5b"],explanation:"0101 = 5, 1011 = B. Answer: 5B."},
+
+{id:"edx_p1_2023_q5ei",board:"Edexcel",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"State the number of unique values that can be represented using 6 bits.",
+  correct:"64",accept:["64"],explanation:"2\u2076 = 64."},
+
+// ========== Edexcel Paper 1 2022 (extracted) ==========
+{id:"edx_p1_2022_q1aiii",board:"Edexcel",paper:1,year:2022,topic:"Networks",type:"mcq",marks:1,
+  text:"A network has a bandwidth of 17.08 megabits per second. What is this in bits per second?",
+  options:["1,708,000","17,080,000","170,800,000","1,708,000,000"],
+  correct:1,explanation:"17.08 megabits = 17.08 \u00d7 1,000,000 = 17,080,000 bits per second."},
+
+{id:"edx_p1_2022_q1bii",board:"Edexcel",paper:1,year:2022,topic:"Networks",type:"mcq",marks:1,
+  text:"Which item is found between the header and footer in a data packet?",
+  options:["Data being sent","Destination address","Packet number","Source address"],
+  correct:0,explanation:"A packet has: header (addresses, packet number), payload (data being sent), and footer/trailer."},
+
+{id:"edx_p1_2022_q2e",board:"Edexcel",paper:1,year:2022,topic:"Data Representation",type:"multiselect",marks:2,
+  text:"Identify TWO reasons why data is compressed.",
+  options:["It uses less storage space","It prevents data being intercepted","It can be transmitted faster","It reduces the need for secondary storage"],
+  correctIndices:[0,2],explanation:"Compression reduces file size: less storage space and faster transmission."},
+
+{id:"edx_p1_2022_q3ai",board:"Edexcel",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the denary number 57 to an 8-bit binary number.",
+  correct:"00111001",accept:["00111001","111001"],explanation:"57 = 32+16+8+1 = 00111001."},
+
+{id:"edx_p1_2022_q3aii",board:"Edexcel",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 00101101 to hexadecimal.",
+  correct:"2D",accept:["2D","2d"],explanation:"0010 = 2, 1101 = D. Answer: 2D."},
+
+// ========== Edexcel Paper 1 2021 (extracted) ==========
+{id:"edx_p1_2021_q1a",board:"Edexcel",paper:1,year:2021,topic:"Systems Software",type:"mcq",marks:1,
+  text:"Most programs are written in high-level languages. Which term describes a compiler?",
+  options:["Interpreter","Low-level language","Pseudocode","Translator"],
+  correct:3,explanation:"A compiler is a type of translator that converts high-level source code into machine code."},
+
+{id:"edx_p1_2021_q4a",board:"Edexcel",paper:1,year:2021,topic:"Data Representation",type:"numeric",marks:1,
+  text:"State the number of colours that can be represented with 5 bits.",
+  correct:"32",accept:["32"],explanation:"2\u2075 = 32 colours."},
+
+{id:"edx_p1_2021_q4b",board:"Edexcel",paper:1,year:2021,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 10101101 to hexadecimal.",
+  correct:"AD",accept:["AD","ad"],explanation:"1010 = A, 1101 = D. Answer: AD."},
+
+{id:"edx_p1_2021_q4c_bin",board:"Edexcel",paper:1,year:2021,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the hexadecimal number E3 to binary.",
+  correct:"11100011",accept:["11100011"],explanation:"E = 1110, 3 = 0011. E3 = 11100011."},
+
+{id:"edx_p1_2021_q4c_den",board:"Edexcel",paper:1,year:2021,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 11100011 to denary.",
+  correct:"227",accept:["227"],explanation:"128+64+32+2+1 = 227."},
+
+{id:"edx_p1_2021_q6a",board:"Edexcel",paper:1,year:2021,topic:"Cyber Security",type:"mcq",marks:1,
+  text:"Data on servers at a cloud storage provider is encrypted. Identify one encryption technique.",
+  options:["Cipher","Firewall","Iteration","Protocol"],
+  correct:0,explanation:"A cipher is an encryption technique that transforms plaintext into ciphertext using a key."},
+
+{id:"edx_p1_2021_q7a",board:"Edexcel",paper:1,year:2021,topic:"Networks",type:"mcq",marks:1,
+  text:"Identify one way in which a WAN differs from a LAN.",
+  options:["LANs do not transmit data in packets","LANs use fibre optic cables","WANs are always connected via gateways","WANs are always wireless"],
+  correct:2,explanation:"WANs connect separate LANs over large areas using gateways."},
+
+// ========== OCR Paper 1 2023 (extracted) ==========
+{id:"ocr_p1_2023_q1a",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which statement about binary is true?",
+  options:["Binary digits can only be 0, 1 and 2","The left-most bit has the smallest value","Binary is used because computers are made of switches that can only be on or off","The smallest number in 8 bits is 1"],
+  correct:2,explanation:"Computers use binary because transistors (switches) have two states: on (1) and off (0)."},
+
+{id:"ocr_p1_2023_q1b_r1",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the 8-bit binary number 00000111 to denary.",
+  correct:"7",accept:["7"],explanation:"00000111 = 4+2+1 = 7."},
+
+{id:"ocr_p1_2023_q1b_r2",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the denary number 49 to 8-bit binary.",
+  correct:"00110001",accept:["00110001","110001"],explanation:"49 = 32+16+1 = 00110001."},
+
+{id:"ocr_p1_2023_q1b_r3",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the 8-bit binary number 01100110 to denary.",
+  correct:"102",accept:["102"],explanation:"01100110 = 64+32+4+2 = 102."},
+
+{id:"ocr_p1_2023_q1b_r4",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the denary number 244 to hexadecimal.",
+  correct:"F4",accept:["F4","f4"],explanation:"244 in binary = 11110100. 1111=F, 0100=4. Answer: F4."},
+
+{id:"ocr_p1_2023_q1c",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which of the following is the largest file size?",
+  options:["2,000,000 bytes","2300 KB","200 MB","0.1 GB"],
+  correct:2,explanation:"200 MB = 200,000,000 bytes. 0.1 GB \u2248 100,000,000 bytes. 200 MB is largest."},
+
+{id:"ocr_p1_2023_q3biii",board:"OCR",paper:1,year:2023,topic:"Data Representation",type:"numeric",marks:1,
+  text:"A colour depth of 4 bits is used. What is the maximum number of different colours that can be represented?",
+  correct:"16",accept:["16"],explanation:"2\u2074 = 16 colours."},
+
+{id:"ocr_p1_2023_q4a_interception",board:"OCR",paper:1,year:2023,topic:"Cyber Security",type:"mcq",marks:1,
+  text:"Which method is most appropriate to help prevent data interception?",
+  options:["Anti-malware","Penetration testing","Encryption","Firewall"],
+  correct:2,explanation:"Encryption scrambles data so intercepted data cannot be read without the decryption key."},
+
+// ========== OCR Paper 1 2022 (extracted) ==========
+{id:"ocr_p1_2022_q1a_r1",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which unit is equivalent to 2000 bytes?",
+  options:["2 megabytes","2 petabytes","2 kilobytes","2 bytes","2 gigabytes"],
+  correct:2,explanation:"2000 bytes \u2248 2 kilobytes (1 KB = 1000 bytes)."},
+
+{id:"ocr_p1_2022_q1a_r2",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which unit is equivalent to 2000 terabytes?",
+  options:["2 megabytes","2 petabytes","2 kilobytes","2 bytes","2 gigabytes"],
+  correct:1,explanation:"2000 TB = 2 petabytes (1 PB = 1000 TB)."},
+
+{id:"ocr_p1_2022_q1a_r3",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Which unit is equivalent to 16 bits?",
+  options:["2 megabytes","2 petabytes","2 kilobytes","2 bytes","2 gigabytes"],
+  correct:3,explanation:"16 bits \u00f7 8 = 2 bytes."},
+
+{id:"ocr_p1_2022_q1b",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the denary number 221 into 8-bit binary.",
+  correct:"11011101",accept:["11011101"],explanation:"221 = 128+64+16+8+4+1 = 11011101."},
+
+{id:"ocr_p1_2022_q1c",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the hexadecimal number 2F into denary.",
+  correct:"47",accept:["47"],explanation:"2F = 2\u00d716 + 15 = 32+15 = 47."},
+
+{id:"ocr_p1_2022_q1d",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Convert the binary number 10110000 into hexadecimal.",
+  correct:"B0",accept:["B0","b0"],explanation:"1011=B, 0000=0. Answer: B0."},
+
+{id:"ocr_p1_2022_q1e",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"How many unique values can be represented by 4 bits?",
+  correct:"16",accept:["16"],explanation:"2\u2074 = 16 unique values."},
+
+{id:"ocr_p1_2022_q1f",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"numeric",marks:1,
+  text:"Perform a binary shift of 3 places right on 10001110. Give the 8-bit result.",
+  correct:"00010001",accept:["00010001"],explanation:"10001110 shifted right 3 gives 00010001."},
+
+{id:"ocr_p1_2022_q5c_r1",board:"OCR",paper:1,year:2022,topic:"Ethical Issues",type:"mcq",marks:1,
+  text:"A company transmits personal data without permission. Which legislation covers this?",
+  options:["Data Protection Act (2018)","Computer Misuse Act (1990)","Copyright Designs and Patents Act (1988)"],
+  correct:0,explanation:"Transmitting personal data without permission breaches the Data Protection Act."},
+
+{id:"ocr_p1_2022_q5c_r3",board:"OCR",paper:1,year:2022,topic:"Ethical Issues",type:"mcq",marks:1,
+  text:"A software interface is replicated by a rival company. Which legislation covers this?",
+  options:["Data Protection Act (2018)","Computer Misuse Act (1990)","Copyright Designs and Patents Act (1988)"],
+  correct:2,explanation:"Copying a software interface breaches the Copyright Designs and Patents Act."},
+
+{id:"ocr_p1_2022_q5c_r4",board:"OCR",paper:1,year:2022,topic:"Ethical Issues",type:"mcq",marks:1,
+  text:"A student guesses their teacher\u2019s password and accesses their account. Which legislation covers this?",
+  options:["Data Protection Act (2018)","Computer Misuse Act (1990)","Copyright Designs and Patents Act (1988)"],
+  correct:1,explanation:"Unauthorised access to a computer account breaches the Computer Misuse Act."},
+
+{id:"ocr_p1_2022_q6aii_r2",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"A sound file has its sample rate changed from 44 kHz to 8 kHz. What is the effect?",
+  options:["File size increases only","File size decreases only","Accuracy increases only","Accuracy decreases only","File size increases AND accuracy increases","File size decreases AND accuracy decreases"],
+  correct:5,explanation:"Lower sample rate = fewer samples = smaller file and lower accuracy."},
+
+{id:"ocr_p1_2022_q6aii_r3",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"A sound file has its bit depth changed from 8 bits to 16 bits. What is the effect?",
+  options:["File size increases only","File size decreases only","Accuracy increases only","Accuracy decreases only","File size increases AND accuracy increases","File size decreases AND accuracy decreases"],
+  correct:4,explanation:"Higher bit depth = more bits per sample = larger file and more precise (better quality)."},
+
+{id:"ocr_p1_2022_q6bi",board:"OCR",paper:1,year:2022,topic:"Data Representation",type:"mcq",marks:1,
+  text:"Part of ASCII: M=77, N=78, O=79, P=80, Q=81. What character has ASCII code 84?",
+  options:["R","S","T","U"],
+  correct:2,explanation:"Counting up: R=82, S=83, T=84."}
+];
+
+// ============================================
+// GAME STATE
+// ============================================
+let state = {
+  board: 'all', paper: 'both', year: null, topics: [],
+  mode: 'quick', modeCount: 10,
+  questions: [], currentIndex: 0,
+  score: 0, maxScore: 0, streak: 0, bestStreak: 0,
+  startTime: 0, answered: false,
+  multiState: null, tfState: null,
+  mistakes: []
+};
+
+let lbBoardFilter = 'all';
+let lbModeFilter = 'all';
+
+// ============================================
+// BOARD NAMES & PAPERS
+// ============================================
+const PAPER_NAMES = {
+  AQA: { 1: "Paper 1: Computational Thinking & Programming", 2: "Paper 2: Computing Concepts" },
+  Edexcel: { 1: "Paper 1: Principles of Computer Science", 2: "Paper 2: Application of Computational Thinking" },
+  OCR: { 1: "Paper 1: Computer Systems", 2: "Paper 2: Computational Thinking, Algorithms & Programming" }
+};
+
+// ============================================
+// NAVIGATION
+// ============================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'board-select') renderBoards();
+  if (id === 'paper-select') renderPapers();
+  if (id === 'topic-select') renderTopics();
+  if (id === 'mode-select') renderModes();
+  if (id === 'leaderboard') renderLeaderboard();
+}
+
+function setBoardTheme(board) {
+  const root = document.documentElement.style;
+  if (board === 'AQA') { root.setProperty('--accent','#5b2d8e'); root.setProperty('--accent-hover','#4a2373'); }
+  else if (board === 'Edexcel') { root.setProperty('--accent','#00758f'); root.setProperty('--accent-hover','#005f75'); }
+  else if (board === 'OCR') { root.setProperty('--accent','#1a3c6e'); root.setProperty('--accent-hover','#142f57'); }
+  else { root.setProperty('--accent','#2563eb'); root.setProperty('--accent-hover','#1d4ed8'); }
+}
+
+// ============================================
+// BOARD SELECT
+// ============================================
+function renderBoards() {
+  const grid = document.getElementById('boardGrid');
+  const boards = ['AQA','Edexcel','OCR','all'];
+  const labels = { AQA:'AQA', Edexcel:'Edexcel (Pearson)', OCR:'OCR', all:'All Boards' };
+  const descs = { AQA:'8525 - Computing Concepts & Programming', Edexcel:'1CP2 - Principles & Computational Thinking', OCR:'J277 - Computer Systems & Programming', all:'Mix questions from all exam boards' };
+  grid.innerHTML = boards.map(b => {
+    const count = b === 'all' ? QUESTIONS.length : QUESTIONS.filter(q => q.board === b).length;
+    return `<button class="board-btn" data-board="${b}" onclick="selectBoard('${b}')">
+      <div class="board-title">${labels[b]}</div>
+      <div class="board-desc">${descs[b]}</div>
+      <div class="board-count">${count} questions available</div>
+    </button>`;
+  }).join('');
+}
+
+function selectBoard(b) {
+  state.board = b;
+  setBoardTheme(b);
+  if (b === 'all') { state.paper = 'both'; showScreen('topic-select'); }
+  else showScreen('paper-select');
+}
+
+// ============================================
+// PAPER SELECT
+// ============================================
+function renderPapers() {
+  const grid = document.getElementById('paperGrid');
+  document.getElementById('paperSubtitle').textContent = state.board === 'all' ? '' : `Choose a paper for ${state.board}`;
+  const papers = state.board === 'all' ? [] : [1, 2, 'both'];
+  const names = PAPER_NAMES[state.board] || {};
+  grid.innerHTML = papers.map(p => {
+    let title, desc;
+    if (p === 'both') { title = 'Both Papers'; desc = 'Mix questions from Paper 1 and Paper 2'; }
+    else { title = `Paper ${p}`; desc = names[p] || ''; }
+    const count = p === 'both' ? QUESTIONS.filter(q => q.board === state.board).length : QUESTIONS.filter(q => q.board === state.board && q.paper === p).length;
+    return `<button class="paper-btn" onclick="selectPaper(${typeof p === 'string' ? `'${p}'` : p})">
+      <div class="paper-title">${title}</div>
+      <div class="paper-desc">${desc}</div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:4px">${count} questions</div>
+    </button>`;
+  }).join('');
+}
+
+function selectPaper(p) {
+  state.paper = p;
+  showScreen('topic-select');
+}
+
+// ============================================
+// TOPIC SELECT
+// ============================================
+function getFilteredPool() {
+  return QUESTIONS.filter(q => {
+    if (state.board !== 'all' && q.board !== state.board) return false;
+    if (state.paper !== 'both' && q.paper !== state.paper) return false;
+    return true;
+  });
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const pool = getFilteredPool();
+  const topics = [...new Set(pool.map(q => q.topic))].sort();
+  const counts = {};
+  pool.forEach(q => { counts[q.topic] = (counts[q.topic] || 0) + 1; });
+  grid.innerHTML = topics.map(t => `
+    <button class="topic-btn selected" data-topic="${t}" onclick="toggleTopic(this)">
+      <div class="topic-name">${t}</div>
+      <div class="topic-count">${counts[t]} question${counts[t] > 1 ? 's' : ''}</div>
+    </button>
+  `).join('');
+  state.topics = [...topics];
+}
+
+function toggleTopic(btn) {
+  btn.classList.toggle('selected');
+  const topic = btn.dataset.topic;
+  if (btn.classList.contains('selected')) {
+    if (!state.topics.includes(topic)) state.topics.push(topic);
+  } else {
+    state.topics = state.topics.filter(t => t !== topic);
+  }
+}
+
+function toggleAllTopics() {
+  const btns = document.querySelectorAll('.topic-btn');
+  const allSelected = [...btns].every(b => b.classList.contains('selected'));
+  btns.forEach(b => { allSelected ? b.classList.remove('selected') : b.classList.add('selected'); });
+  const pool = getFilteredPool();
+  state.topics = allSelected ? [] : [...new Set(pool.map(q => q.topic))];
+}
+
+// ============================================
+// MODE SELECT
+// ============================================
+function renderModes() {
+  const pool = getFilteredPool().filter(q => state.topics.includes(q.topic));
+  document.getElementById('modePoolInfo').textContent = `${pool.length} questions available from your selection`;
+  const grid = document.getElementById('modeGrid');
+  const modes = [
+    { id:'quick', count:10, title:'Quick Quiz', desc:'10 questions', badge:'Quick', badgeClass:'badge-quick' },
+    { id:'standard', count:25, title:'Standard', desc:'25 questions', badge:'Standard', badgeClass:'badge-standard' },
+    { id:'full', count:0, title:'Full Set', desc:`All ${pool.length} questions`, badge:'Full', badgeClass:'badge-full' }
+  ];
+  grid.innerHTML = modes.map(m => {
+    const available = m.count === 0 ? pool.length : Math.min(m.count, pool.length);
+    return `<button class="mode-btn" onclick="selectMode('${m.id}',${m.count})">
+      <div class="mode-title">${m.title}</div>
+      <div class="mode-desc">${m.count === 0 ? `All ${pool.length} questions` : `${available} questions`}</div>
+      <span class="mode-badge ${m.badgeClass}">${m.badge}</span>
+    </button>`;
+  }).join('');
+}
+
+function selectMode(mode, count) {
+  state.mode = mode;
+  state.modeCount = count;
+  startGame();
+}
+
+// ============================================
+// GAME LOGIC
+// ============================================
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startGame() {
+  if (state.topics.length === 0) { alert('Please select at least one topic.'); return; }
+
+  let pool = getFilteredPool().filter(q => state.topics.includes(q.topic));
+  pool = shuffle([...pool]);
+
+  const count = state.modeCount === 0 ? pool.length : Math.min(state.modeCount, pool.length);
+  state.questions = pool.slice(0, count);
+  state.currentIndex = 0;
+  state.score = 0;
+  state.maxScore = state.questions.reduce((s, q) => s + q.marks, 0);
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.startTime = Date.now();
+  state.answered = false;
+  state.mistakes = [];
+
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.questions[state.currentIndex];
+  state.answered = false;
+  state.multiState = null;
+  state.tfState = null;
+
+  document.getElementById('qNumber').textContent = `${state.currentIndex + 1}/${state.questions.length}`;
+  document.getElementById('scoreDisplay').textContent = state.score;
+  document.getElementById('progressFill').style.width = `${(state.currentIndex / state.questions.length) * 100}%`;
+  updateStreak();
+
+  const card = document.getElementById('questionCard');
+  card.className = 'card fade-in';
+  document.getElementById('feedbackBox').innerHTML = '';
+  document.getElementById('actionButtons').innerHTML = '';
+
+  const boardClass = q.board === 'AQA' ? 'badge-board-aqa' : q.board === 'Edexcel' ? 'badge-board-edexcel' : 'badge-board-ocr';
+
+  if (q.type === 'mcq') renderMCQ(q, card, boardClass);
+  else if (q.type === 'numeric') renderNumeric(q, card, boardClass);
+  else if (q.type === 'multiselect') renderMultiSelect(q, card, boardClass);
+  else if (q.type === 'truefalse') renderTrueFalse(q, card, boardClass);
+
+  updateTimer();
+}
+
+function metaHTML(q, boardClass) {
+  return `<div class="question-meta">
+    <span class="badge badge-board ${boardClass}">${q.board} ${q.year}</span>
+    <span class="badge badge-topic">${q.topic}</span>
+    <span class="badge badge-marks">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>
+  </div>`;
+}
+
+// ============================================
+// MCQ
+// ============================================
+function renderMCQ(q, card, boardClass) {
+  card.innerHTML = `
+    ${metaHTML(q, boardClass)}
+    ${q.context ? `<div class="question-context">${q.context}</div>` : ''}
+    <div class="question-text">${q.text}</div>
+    <div class="options-list">
+      ${q.options.map((opt, i) => `
+        <button class="option-btn" data-idx="${i}" onclick="selectMCQ(${i})">
+          <span class="option-letter">${String.fromCharCode(65 + i)}</span>${opt}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function selectMCQ(idx) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.currentIndex];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.classList.add('locked'));
+  const isCorrect = idx === q.correct;
+  btns[q.correct].classList.add('correct');
+  if (!isCorrect) { btns[idx].classList.add('incorrect'); btns[idx].classList.add('shake'); }
+  handleScore(isCorrect, q.marks);
+  showFeedback(isCorrect, q.explanation, isCorrect ? q.marks : 0, q.marks);
+  if (!isCorrect) state.mistakes.push({ q, yourAnswer: q.options[idx], correctAnswer: q.options[q.correct] });
+  showNextButton();
+}
+
+// ============================================
+// NUMERIC
+// ============================================
+function renderNumeric(q, card, boardClass) {
+  card.innerHTML = `
+    ${metaHTML(q, boardClass)}
+    ${q.context ? `<div class="question-context">${q.context}</div>` : ''}
+    <div class="question-text">${q.text}</div>
+    <input type="text" class="numeric-input" id="numericInput" placeholder="Type your answer..." autocomplete="off">
+    <div class="numeric-submit-bar">
+      <button class="btn-primary" onclick="submitNumeric()">Submit Answer</button>
+    </div>
+  `;
+  document.getElementById('numericInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitNumeric(); });
+}
+
+function submitNumeric() {
+  if (state.answered) return;
+  const input = document.getElementById('numericInput');
+  const val = input.value.trim().toLowerCase().replace(/\s/g,'');
+  if (!val) return;
+  state.answered = true;
+  input.disabled = true;
+
+  const q = state.questions[state.currentIndex];
+  const acceptList = [q.correct.toLowerCase(), ...(q.accept || []).map(a => a.toLowerCase())];
+  const isCorrect = acceptList.includes(val);
+
+  input.classList.add(isCorrect ? 'correct' : 'incorrect');
+  handleScore(isCorrect, q.marks);
+  showFeedback(isCorrect, q.explanation, isCorrect ? q.marks : 0, q.marks);
+  if (!isCorrect) state.mistakes.push({ q, yourAnswer: val, correctAnswer: q.correct });
+  showNextButton();
+}
+
+// ============================================
+// MULTI-SELECT
+// ============================================
+function renderMultiSelect(q, card, boardClass) {
+  const needed = q.correctIndices.length;
+  state.multiState = { selected: new Set() };
+  card.innerHTML = `
+    ${metaHTML(q, boardClass)}
+    ${q.context ? `<div class="question-context">${q.context}</div>` : ''}
+    <div class="question-text">${q.text}</div>
+    <div class="multi-hint">Select ${needed} correct answer${needed > 1 ? 's' : ''}</div>
+    <div id="multiOptions">
+      ${q.options.map((opt, i) => `
+        <div class="keypoint-item" data-idx="${i}" onclick="toggleMulti(${i})">
+          <div class="keypoint-check"></div>
+          <div>${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="multi-submit-bar">
+      <button class="btn-primary" onclick="submitMulti()" id="multiSubmitBtn">Submit Answer</button>
+      <span class="multi-counter" id="multiCounter">0/${needed} selected</span>
+    </div>
+  `;
+}
+
+function toggleMulti(idx) {
+  if (state.answered) return;
+  const ms = state.multiState;
+  const q = state.questions[state.currentIndex];
+  const needed = q.correctIndices.length;
+  if (ms.selected.has(idx)) { ms.selected.delete(idx); }
+  else { if (ms.selected.size >= needed) return; ms.selected.add(idx); }
+  document.querySelectorAll('#multiOptions .keypoint-item').forEach((el, i) => {
+    el.classList.toggle('selected', ms.selected.has(i));
+  });
+  document.getElementById('multiCounter').textContent = `${ms.selected.size}/${needed} selected`;
+}
+
+function submitMulti() {
+  if (state.answered) return;
+  const ms = state.multiState;
+  const q = state.questions[state.currentIndex];
+  if (ms.selected.size === 0) return;
+  state.answered = true;
+
+  const items = document.querySelectorAll('#multiOptions .keypoint-item');
+  items.forEach(el => el.classList.add('locked'));
+
+  let earned = 0;
+  const correctSet = new Set(q.correctIndices);
+  items.forEach((el, i) => {
+    if (correctSet.has(i) && ms.selected.has(i)) { el.classList.remove('selected'); el.classList.add('correct'); earned++; }
+    else if (correctSet.has(i) && !ms.selected.has(i)) { el.classList.add('missed'); }
+    else if (!correctSet.has(i) && ms.selected.has(i)) { el.classList.remove('selected'); el.classList.add('incorrect'); }
+  });
+
+  const isCorrect = earned === q.correctIndices.length;
+  const partial = earned > 0 && !isCorrect;
+  handleScore(isCorrect, isCorrect ? q.marks : (partial ? earned : 0));
+  showFeedback(isCorrect, q.explanation, isCorrect ? q.marks : earned, q.marks, partial);
+  if (!isCorrect) state.mistakes.push({ q, yourAnswer: [...ms.selected].map(i => q.options[i]).join(', '), correctAnswer: q.correctIndices.map(i => q.options[i]).join(', ') });
+  showNextButton();
+}
+
+// ============================================
+// TRUE/FALSE
+// ============================================
+function renderTrueFalse(q, card, boardClass) {
+  state.tfState = new Array(q.statements.length).fill(null);
+  card.innerHTML = `
+    ${metaHTML(q, boardClass)}
+    ${q.context ? `<div class="question-context">${q.context}</div>` : ''}
+    <div class="question-text">${q.text}</div>
+    <div id="tfRows">
+      ${q.statements.map((s, i) => `
+        <div class="tf-row" data-idx="${i}">
+          <div class="tf-text">${s.text}</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="selectTF(${i},true)">True</button>
+            <button class="tf-btn" onclick="selectTF(${i},false)">False</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="numeric-submit-bar">
+      <button class="btn-primary" onclick="submitTF()">Submit Answer</button>
+    </div>
+  `;
+}
+
+function selectTF(idx, val) {
+  if (state.answered) return;
+  state.tfState[idx] = val;
+  const row = document.querySelectorAll('.tf-row')[idx];
+  const btns = row.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.classList.remove('active'));
+  btns[val ? 0 : 1].classList.add('active');
+}
+
+function submitTF() {
+  if (state.answered) return;
+  if (state.tfState.includes(null)) { alert('Please answer all statements.'); return; }
+  state.answered = true;
+  const q = state.questions[state.currentIndex];
+  let earned = 0;
+
+  const rows = document.querySelectorAll('.tf-row');
+  rows.forEach((row, i) => {
+    const btns = row.querySelectorAll('.tf-btn');
+    btns.forEach(b => b.classList.add('locked'));
+    const userAns = state.tfState[i];
+    const correct = q.statements[i].correct;
+    if (userAns === correct) { row.classList.add('correct'); earned++; }
+    else {
+      row.classList.add('incorrect');
+      btns[correct ? 0 : 1].classList.add('correct-answer');
+      btns[userAns ? 0 : 1].classList.add('wrong-answer');
+    }
+  });
+
+  const isCorrect = earned === q.statements.length;
+  const partial = earned > 0 && !isCorrect;
+  handleScore(isCorrect, isCorrect ? q.marks : (partial ? earned : 0));
+  showFeedback(isCorrect, q.explanation, isCorrect ? q.marks : earned, q.marks, partial);
+  if (!isCorrect) state.mistakes.push({ q, yourAnswer: state.tfState.map(v => v ? 'True' : 'False').join(', '), correctAnswer: q.statements.map(s => s.correct ? 'True' : 'False').join(', ') });
+  showNextButton();
+}
+
+// ============================================
+// SCORING & FEEDBACK
+// ============================================
+function handleScore(correct, earned) {
+  state.score += earned;
+  if (correct) { state.streak++; if (state.streak > state.bestStreak) state.bestStreak = state.streak; }
+  else { state.streak = 0; }
+  document.getElementById('scoreDisplay').textContent = state.score;
+  updateStreak();
+}
+
+function updateStreak() {
+  const el = document.getElementById('streakDisplay');
+  if (state.streak >= 2) el.innerHTML = `<span class="streak-fire">\ud83d\udd25</span>${state.streak}`;
+  else el.innerHTML = '';
+}
+
+function showFeedback(correct, explanation, earned, total, partial) {
+  const cls = correct ? 'correct' : (partial ? 'partial' : 'incorrect');
+  const label = correct ? '\u2705 Correct!' : (partial ? `\u26a0\ufe0f Partial \u2013 ${earned}/${total} marks` : '\u274c Incorrect');
+  document.getElementById('feedbackBox').innerHTML = `
+    <div class="feedback ${cls} fade-in">
+      <strong>${label}</strong>
+      <div class="feedback-answer">${explanation}</div>
+    </div>
+  ` + (!correct ? getTutoringCTA() : '');
+}
+
+function getTutoringCTA() {
+  const pct = Math.floor(Math.random() * (88 - 48 + 1)) + 48;
+  return `<div class="tutor-cta fade-in">
+    <div class="tutor-cta-text">
+      Don\u2019t worry, it\u2019s not just you\u2026 <strong>${pct}%</strong> of students struggle with this topic, and with the help of Pareto Path Tutors over <strong>95%</strong> ace questions like this!
+    </div>
+    <a href="https://paretopath.com/book-best-tutor-london/" target="_blank" class="tutor-cta-btn">Book Free 15 Min Call!</a>
+  </div>`;
+}
+
+function showNextButton() {
+  const isLast = state.currentIndex >= state.questions.length - 1;
+  document.getElementById('actionButtons').innerHTML = `
+    <button class="btn-primary" onclick="${isLast ? 'finishGame()' : 'nextQuestion()'}">
+      ${isLast ? 'See Results' : 'Next Question'}
+    </button>
+  `;
+}
+
+function nextQuestion() {
+  state.currentIndex++;
+  renderQuestion();
+}
+
+function updateTimer() {
+  const elapsed = Date.now() - state.startTime;
+  const s = Math.floor(elapsed / 1000);
+  const m = Math.floor(s / 60);
+  document.getElementById('timerDisplay').textContent = `${m}:${String(s % 60).padStart(2,'0')}`;
+}
+setInterval(() => { if (document.getElementById('quiz').classList.contains('active')) updateTimer(); }, 1000);
+
+// ============================================
+// RESULTS
+// ============================================
+function getGrade(pct) {
+  if (pct >= 90) return 'Grade 9';
+  if (pct >= 80) return 'Grade 8';
+  if (pct >= 70) return 'Grade 7';
+  if (pct >= 60) return 'Grade 6';
+  if (pct >= 50) return 'Grade 5';
+  if (pct >= 40) return 'Grade 4';
+  if (pct >= 25) return 'Grade 3';
+  if (pct >= 15) return 'Grade 2';
+  return 'Grade 1';
+}
+
+function finishGame() {
+  const pct = state.maxScore > 0 ? Math.round((state.score / state.maxScore) * 100) : 0;
+  const elapsed = Date.now() - state.startTime;
+  const s = Math.floor(elapsed / 1000);
+  const m = Math.floor(s / 60);
+
+  document.getElementById('finalScore').textContent = `${pct}%`;
+  document.getElementById('finalLabel').textContent = `${state.score} / ${state.maxScore} marks`;
+  document.getElementById('finalGrade').textContent = getGrade(pct);
+
+  const correct = state.questions.length - state.mistakes.length;
+  document.getElementById('statCorrect').textContent = `${correct}/${state.questions.length}`;
+  document.getElementById('statStreak').textContent = state.bestStreak;
+  document.getElementById('statTime').textContent = `${m}:${String(s % 60).padStart(2,'0')}`;
+
+  // Topic breakdown
+  const topicScores = {};
+  state.questions.forEach(q => {
+    if (!topicScores[q.topic]) topicScores[q.topic] = { earned: 0, total: 0 };
+    topicScores[q.topic].total += q.marks;
+  });
+  state.mistakes.forEach(m => {
+    // Mistakes lost full marks for that Q
+  });
+  state.questions.forEach(q => {
+    const isMistake = state.mistakes.find(m => m.q.id === q.id);
+    if (!isMistake) topicScores[q.topic].earned += q.marks;
+  });
+
+  const tbHTML = Object.keys(topicScores).sort().map(t => {
+    const { earned, total } = topicScores[t];
+    const p = total > 0 ? Math.round((earned / total) * 100) : 0;
+    const color = p >= 70 ? 'var(--success)' : p >= 40 ? 'var(--warning)' : 'var(--error)';
+    return `<div class="topic-bar">
+      <div class="topic-bar-name">${t}</div>
+      <div class="topic-bar-track"><div class="topic-bar-fill" style="width:${p}%;background:${color}"></div></div>
+      <div class="topic-bar-pct">${p}%</div>
+    </div>`;
+  }).join('');
+  document.getElementById('topicBreakdown').innerHTML = tbHTML ? `<h2 style="font-size:1rem;margin-bottom:8px">Topic Breakdown</h2>${tbHTML}` : '';
+
+  // Mistakes review
+  if (state.mistakes.length > 0) {
+    document.getElementById('mistakesSection').innerHTML = `
+      <h2 style="font-size:1rem;margin-bottom:8px">Review Mistakes (${state.mistakes.length})</h2>
+      ${state.mistakes.map(m => `
+        <div class="mistake-card">
+          <div class="q-text">${m.q.text}</div>
+          <div class="your-ans">\u274c Your answer: ${m.yourAnswer}</div>
+          <div class="correct-ans">\u2705 Correct: ${m.correctAnswer}</div>
+        </div>
+      `).join('')}
+    `;
+  } else {
+    document.getElementById('mistakesSection').innerHTML = '';
+  }
+
+  showScreen('results');
+  document.getElementById('nameModal').classList.add('active');
+}
+
+// ============================================
+// LEADERBOARD
+// ============================================
+function getLeaderboard() {
+  try { return JSON.parse(localStorage.getItem('cs_quiz_leaderboard') || '[]'); }
+  catch { return []; }
+}
+
+function saveLeaderboard(lb) {
+  localStorage.setItem('cs_quiz_leaderboard', JSON.stringify(lb));
+}
+
+function submitName() {
+  const name = document.getElementById('playerNameInput').value.trim() || 'Anonymous';
+  document.getElementById('nameModal').classList.remove('active');
+  const elapsed = Date.now() - state.startTime;
+  const pct = state.maxScore > 0 ? Math.round((state.score / state.maxScore) * 100) : 0;
+  const lb = getLeaderboard();
+  lb.push({
+    name,
+    score: state.score,
+    maxScore: state.maxScore,
+    pct,
+    board: state.board === 'all' ? 'Mixed' : state.board,
+    mode: state.mode,
+    streak: state.bestStreak,
+    time: elapsed,
+    date: new Date().toISOString()
+  });
+  lb.sort((a, b) => b.pct - a.pct || a.time - b.time);
+  saveLeaderboard(lb.slice(0, 50));
+  document.getElementById('playerNameInput').value = '';
+}
+
+function renderLeaderboard() {
+  let lb = getLeaderboard();
+  if (lbBoardFilter !== 'all') lb = lb.filter(e => e.board === lbBoardFilter);
+  if (lbModeFilter !== 'all') lb = lb.filter(e => e.mode === lbModeFilter);
+
+  const container = document.getElementById('leaderboardContent');
+  if (lb.length === 0) { container.innerHTML = '<div class="lb-empty">No scores yet. Play a quiz to get on the board!</div>'; return; }
+
+  const modeColors = { quick:'#dcfce7', standard:'#fef3c7', full:'#fce7f3' };
+  const modeLabels = { quick:'Quick', standard:'Standard', full:'Full' };
+
+  container.innerHTML = `<table class="lb-table">
+    <thead><tr><th>#</th><th>Name</th><th>Score</th><th>Board</th><th>Mode</th></tr></thead>
+    <tbody>
+      ${lb.slice(0, 20).map((e, i) => `
+        <tr>
+          <td class="lb-rank">${i + 1}</td>
+          <td>${e.name}</td>
+          <td>${e.pct}%</td>
+          <td>${e.board}</td>
+          <td><span class="lb-mode" style="background:${modeColors[e.mode] || '#f0f0f0'}">${modeLabels[e.mode] || e.mode}</span></td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>`;
+}
+
+function filterLB(type, value, btn) {
+  if (type === 'board') {
+    lbBoardFilter = value;
+    document.querySelectorAll('#lbBoardTabs .lb-tab').forEach(t => t.classList.remove('active'));
+  } else {
+    lbModeFilter = value;
+    document.querySelectorAll('#lbModeTabs .lb-tab').forEach(t => t.classList.remove('active'));
+  }
+  btn.classList.add('active');
+  renderLeaderboard();
+}
+
+function clearLeaderboard() {
+  if (confirm('Clear all leaderboard data?')) {
+    localStorage.removeItem('cs_quiz_leaderboard');
+    renderLeaderboard();
+  }
+}
+
+// ============================================
+// INIT
+// ============================================
+document.getElementById('playerNameInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') submitName();
+});
+</script>
+</body>
+</html>
